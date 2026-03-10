@@ -1,0 +1,331 @@
+{% extends 'admin_side/index.html' %}
+{% block title %}
+    Bookings List
+{% endblock %}
+
+{% block content %}
+    <!-- Modern Header Section -->
+    <div class="container-fluid px-4 mt-4">
+        <div class="row g-3 align-items-center mb-4">
+            <div class="col-md-4">
+                <div class="bg-gradient-primary rounded-3 p-3 text-white">
+                    <h6 class="mb-0 opacity-75">Total Bookings</h6>
+                    <h3 class="mb-0">{{ bookings|length if bookings else 0 }}</h3>
+                </div>
+            </div>
+            <div class="col-md-4 text-center">
+                <h1 class="display-6 fw-bold mb-0">
+                    <span class="text-primary">Bookings</span> 
+                    <span class="text-muted">List</span>
+                </h1>
+            </div>
+            <div class="col-md-4">
+                <div class="card border-0 bg-light rounded-3 p-3">
+                    <div class="d-flex align-items-center justify-content-end">
+                        <i class="bi bi-calendar-check fs-4 me-2 text-primary"></i>
+                        <div class="text-end">
+                            <small class="text-muted d-block">Last Updated</small>
+                            <strong>{{ today_date }}</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    {% if bookings %}
+    <div class="container-fluid px-4">
+        <!-- Search and Filter Bar -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body">
+                        <div class="row g-3">
+                            <div class="col-md-4">
+                                <div class="input-group">
+                                    <span class="input-group-text bg-white border-end-0">
+                                        <i class="bi bi-search text-muted"></i>
+                                    </span>
+                                    <input type="text" class="form-control border-start-0 ps-0" 
+                                           placeholder="Search bookings..." id="searchInput">
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <select class="form-select" id="statusFilter">
+                                    <option value="">All Status</option>
+                                    <option value="Upcoming">Upcoming</option>
+                                    <option value="Ongoing">Ongoing</option>
+                                    <option value="Completed">Completed</option>
+                                    <option value="Cancelled">Cancelled</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <select class="form-select" id="dateFilter">
+                                    <option value="">Sort by Date</option>
+                                    <option value="newest">Newest First</option>
+                                    <option value="oldest">Oldest First</option>
+                                </select>
+                            </div>
+                            <div class="col-md-2">
+                                <button class="btn btn-outline-secondary w-100" onclick="exportTable()">
+                                    <i class="bi bi-download me-2"></i>Export
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Table Section with Horizontal Scroll on Mobile -->
+        <div class="card border-0 shadow-sm">
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0" id="bookingsTable">
+                        <thead class="bg-light">
+                            <tr>
+                                <th class="border-0 rounded-start" scope="col">#</th>
+                                <th class="border-0" scope="col">Booking Info</th>
+                                <th class="border-0" scope="col">Property</th>
+                                <th class="border-0" scope="col">Guest</th>
+                                <th class="border-0" scope="col">Check-In/Out</th>
+                                <th class="border-0" scope="col">Amount</th>
+                                <th class="border-0" scope="col">Booking Date</th>
+                                <th class="border-0 rounded-end" scope="col">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for booking in bookings %}
+                            <tr class="booking-row" data-status="{{ booking.status }}">
+                                <td class="fw-bold text-primary">{{ loop.index }}</td>
+                                <td>
+                                    <div class="d-flex flex-column">
+                                        <span class="fw-semibold">{{ booking.booking_code }}</span>
+                                        <small class="text-muted">ID: {{ booking.id }}</small>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="d-flex flex-column">
+                                        <span class="fw-semibold">{{ booking.property.property_name }}</span>
+                                        <small class="text-muted">{{ booking.property.prop_code }}</small>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="d-flex align-items-center">
+                                        <div class="avatar-circle bg-primary text-white me-2">
+                                            {{ booking.user.name[0] | upper }}
+                                        </div>
+                                        <div class="d-flex flex-column">
+                                            <span class="fw-semibold">{{ booking.user.name }}</span>
+                                            <small class="text-muted">{{ booking.user.email }}</small>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="d-flex flex-column">
+                                        <span><i class="bi bi-calendar-check text-success me-1"></i>{{ booking.start_date.strftime('%d/%m/%Y') }}</span>
+                                        <span><i class="bi bi-calendar-x text-danger me-1"></i>{{ booking.end_date.strftime('%d/%m/%Y') }}</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <span class="fw-bold text-success">₹{{ '%.2f'|format(booking.room.price_per_night) }}</span>
+                                </td>
+                                <td>
+                                    <span class="badge bg-light text-dark">
+                                        <i class="bi bi-clock me-1"></i>{{ booking.booking_date.strftime('%d/%m/%Y') }}
+                                    </span>
+                                </td>
+                                <td>
+                                    {% if booking.status == 'Upcoming' %}
+                                        <span class="badge bg-success-subtle text-success border border-success px-3 py-2 rounded-pill">
+                                            <i class="bi bi-calendar-check me-1"></i>Upcoming
+                                        </span>
+                                    {% elif booking.status == 'Ongoing' %}
+                                        <span class="badge bg-primary-subtle text-primary border border-primary px-3 py-2 rounded-pill">
+                                            <i class="bi bi-play-circle me-1"></i>Ongoing
+                                        </span>
+                                    {% elif booking.status == 'Cancelled' %}
+                                        <span class="badge bg-danger-subtle text-danger border border-danger px-3 py-2 rounded-pill">
+                                            <i class="bi bi-x-circle me-1"></i>Cancelled
+                                        </span>
+                                    {% elif booking.status == 'Completed' %}
+                                        <span class="badge bg-info-subtle text-info border border-info px-3 py-2 rounded-pill">
+                                            <i class="bi bi-check-circle me-1"></i>Completed
+                                        </span>
+                                    {% else %}
+                                        <span class="badge bg-secondary-subtle text-secondary border border-secondary px-3 py-2 rounded-pill">
+                                            {{ booking.status }}
+                                        </span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pagination -->
+        <div class="d-flex justify-content-between align-items-center mt-4">
+            <div class="text-muted small">
+                Showing {{ bookings|length }} entries
+            </div>
+            <nav>
+                <ul class="pagination pagination-sm">
+                    <li class="page-item disabled">
+                        <a class="page-link" href="#" tabindex="-1">Previous</a>
+                    </li>
+                    <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                    <li class="page-item"><a class="page-link" href="#">2</a></li>
+                    <li class="page-item"><a class="page-link" href="#">3</a></li>
+                    <li class="page-item">
+                        <a class="page-link" href="#">Next</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+    {% else %}
+        <!-- Empty State with Modern Design -->
+        <div class="container-fluid px-4">
+            <div class="row justify-content-center">
+                <div class="col-md-6">
+                    <div class="card border-0 shadow-sm bg-light">
+                        <div class="card-body text-center py-5">
+                            <div class="empty-state-icon mb-4">
+                                <i class="bi bi-calendar-x display-1 text-muted"></i>
+                            </div>
+                            <h3 class="h4 mb-3">No Bookings Found</h3>
+                            <p class="text-muted mb-4">There are no bookings in the system at the moment.</p>
+                            <a href="{{ url_for('admin_dashboard') }}" class="btn btn-primary">
+                                <i class="bi bi-arrow-left me-2"></i>Back to Dashboard
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    {% endif %}
+
+    <!-- Back to Dashboard Button -->
+    <div class="container-fluid px-4 mt-4 mb-4">
+        <div class="d-flex justify-content-center">
+            <a href="{{ url_for('admin_dashboard') }}" class="btn btn-outline-primary btn-lg px-5">
+                <i class="bi bi-house-door-fill me-2"></i>Back to Dashboard
+            </a>
+        </div>
+    </div>
+
+    <!-- Add custom styles -->
+    <style>
+        .bg-gradient-primary {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+        }
+        
+        .avatar-circle {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 16px;
+        }
+        
+        .table th {
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .table td {
+            vertical-align: middle;
+            font-size: 0.95rem;
+        }
+        
+        .badge {
+            font-weight: 500;
+            font-size: 0.85rem;
+        }
+        
+        .bg-success-subtle {
+            background-color: #d1fae5;
+        }
+        
+        .bg-primary-subtle {
+            background-color: #dbeafe;
+        }
+        
+        .bg-danger-subtle {
+            background-color: #fee2e2;
+        }
+        
+        .bg-info-subtle {
+            background-color: #cff4fc;
+        }
+        
+        .bg-secondary-subtle {
+            background-color: #f3f4f6;
+        }
+        
+        .empty-state-icon {
+            opacity: 0.5;
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        @media (max-width: 768px) {
+            .display-6 {
+                font-size: 1.5rem;
+            }
+            
+            .table td, .table th {
+                font-size: 0.85rem;
+            }
+            
+            .btn-lg {
+                padding: 0.5rem 1rem;
+                font-size: 1rem;
+            }
+        }
+    </style>
+
+    <!-- Add JavaScript for search and filter functionality -->
+    <script>
+        document.getElementById('searchInput').addEventListener('keyup', function() {
+            let searchText = this.value.toLowerCase();
+            let rows = document.querySelectorAll('.booking-row');
+            
+            rows.forEach(row => {
+                let text = row.textContent.toLowerCase();
+                row.style.display = text.includes(searchText) ? '' : 'none';
+            });
+        });
+        
+        document.getElementById('statusFilter').addEventListener('change', function() {
+            let status = this.value;
+            let rows = document.querySelectorAll('.booking-row');
+            
+            rows.forEach(row => {
+                if (!status || row.dataset.status === status) {
+                    row.style.display = '';
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+        });
+        
+        function exportTable() {
+            // Simple export functionality
+            alert('Export functionality would be implemented here');
+        }
+    </script>
+{% endblock %}

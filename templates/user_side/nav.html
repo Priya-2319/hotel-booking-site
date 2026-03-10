@@ -1,0 +1,926 @@
+<style>
+:root {
+    --gold: #D4AF37;
+    --dark-blue: #0f1259;
+    --light-gold: #F4E5C2;
+    --cream: #FFF9F0;
+    --shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    --transition: all 0.3s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
+}
+
+body {
+    background-color: var(--cream);
+    transition: var(--transition);
+}
+
+/* NAVBAR */
+.luxstay-navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 5%;
+    height: 80px;
+    background: linear-gradient(135deg, rgba(36, 56, 158, 0.98), rgba(17, 113, 52, 0.92));
+    backdrop-filter: blur(10px);
+    box-shadow: var(--shadow);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+/* LOGO */
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.logo-container:hover {
+    transform: scale(1.05);
+}
+
+.logo-text {
+    color: var(--gold);
+    font-size: 1.8rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.logo-icon {
+    font-size: 2rem;
+    color: var(--gold);
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+/* NAV LINKS */
+.nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-links li {
+    position: relative;
+}
+
+.nav-links a {
+    color: var(--cream);
+    text-decoration: none;
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-weight: 500;
+    padding: 8px 0;
+    transition: var(--transition);
+    position: relative;
+}
+
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--gold);
+    transition: var(--transition);
+}
+
+.nav-links a:hover {
+    color: var(--gold);
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+/* BUTTON AREA */
+.nav-buttons {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+/* MOBILE MENU BUTTON */
+.menu-toggle {
+    display: none;
+    font-size: 1.6rem;
+    color: white;
+    cursor: pointer;
+    transition: var(--transition);
+    z-index: 1001;
+}
+
+.menu-toggle:hover {
+    color: var(--gold);
+    transform: scale(1.1);
+}
+
+/* NOTIFICATION */
+.notification-wrapper {
+    position: relative;
+}
+
+.notification-bell {
+    color: white;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: var(--transition);
+    position: relative;
+    padding: 8px;
+}
+
+.notification-bell:hover {
+    color: var(--gold);
+    transform: scale(1.1);
+}
+
+.notification-badge {
+    position: absolute;
+    top: 0;
+    right: 0;
+    background: #ff4757;
+    color: white;
+    font-size: 10px;
+    padding: 3px 6px;
+    border-radius: 50%;
+    font-weight: 600;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+.notification-dropdown {
+    position: absolute;
+    top: 50px;
+    right: -10px;
+    width: 350px;
+    background: white;
+    border-radius: 12px;
+    display: none;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+    z-index: 1000;
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: opacity 0.3s, transform 0.3s;
+}
+
+.notification-dropdown.active {
+    display: block;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.notification-header {
+    padding: 16px;
+    border-bottom: 1px solid #eee;
+    font-weight: 600;
+    color: var(--dark-blue);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.mark-read {
+    font-size: 12px;
+    color: var(--gold);
+    cursor: pointer;
+}
+
+.notification-list {
+    max-height: 350px;
+    overflow-y: auto;
+}
+
+.notification-item {
+    padding: 12px 16px;
+    border-bottom: 1px solid #f0f0f0;
+    transition: var(--transition);
+    cursor: pointer;
+}
+
+.notification-item:hover {
+    background: #f8f9fa;
+}
+
+.notification-item.unread {
+    background: #fff9f0;
+}
+
+.notification-title {
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 4px;
+}
+
+.notification-message {
+    font-size: 12px;
+    color: #666;
+}
+
+.notification-time {
+    font-size: 10px;
+    color: #999;
+    margin-top: 4px;
+}
+
+/* PROFILE */
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    position: relative;
+    padding: 5px 10px;
+    border-radius: 40px;
+    transition: var(--transition);
+}
+
+.user-profile:hover {
+    background: rgba(255,255,255,0.1);
+}
+
+.profile-img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 2px solid var(--gold);
+    transition: var(--transition);
+}
+
+.user-profile:hover .profile-img {
+    transform: scale(1.05);
+}
+
+.dropdown-arrow {
+    color: white;
+    font-size: 12px;
+    transition: var(--transition);
+}
+
+.user-profile:hover .dropdown-arrow {
+    transform: rotate(180deg);
+}
+
+.profile-dropdown {
+    position: absolute;
+    top: 55px;
+    right: 0;
+    background: linear-gradient(135deg, var(--dark-blue), #1a237e);
+    width: 200px;
+    border-radius: 12px;
+    display: none;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    z-index: 1000;
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: opacity 0.3s, transform 0.3s;
+    overflow: hidden;
+}
+
+.profile-dropdown.active {
+    display: block;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.profile-header {
+    padding: 16px;
+    background: var(--gold);
+    color: var(--dark-blue);
+    text-align: center;
+    font-weight: 600;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 16px;
+    color: white;
+    text-decoration: none;
+    transition: var(--transition);
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.dropdown-item:last-child {
+    border-bottom: none;
+}
+
+.dropdown-item i {
+    width: 20px;
+    font-size: 14px;
+}
+
+.dropdown-item:hover {
+    background: rgba(255,255,255,0.15);
+    padding-left: 20px;
+}
+
+/* THEME BUTTON */
+.theme-toggle-btn {
+    background: none;
+    border: none;
+    font-size: 1.2rem;
+    color: white;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 50%;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.theme-toggle-btn:hover {
+    background: rgba(255,255,255,0.1);
+    transform: rotate(15deg);
+}
+
+/* DARK THEME */
+body.dark-theme {
+    background: #121212;
+    color: #f0f0f0;
+}
+
+body.dark-theme .luxstay-navbar {
+    background: linear-gradient(135deg, rgba(20, 30, 60, 0.98), rgba(10, 50, 25, 0.95));
+}
+
+body.dark-theme .notification-dropdown,
+body.dark-theme .profile-dropdown {
+    background: #1e1e1e;
+    color: #f0f0f0;
+}
+
+body.dark-theme .notification-header {
+    border-bottom-color: #333;
+    color: #f0f0f0;
+}
+
+body.dark-theme .notification-item {
+    border-bottom-color: #333;
+}
+
+body.dark-theme .notification-item:hover {
+    background: #2a2a2a;
+}
+
+body.dark-theme .notification-title {
+    color: #f0f0f0;
+}
+
+body.dark-theme .notification-message {
+    color: #aaa;
+}
+
+body.dark-theme .dropdown-item {
+    color: #f0f0f0;
+}
+
+body.dark-theme .dropdown-item:hover {
+    background: #333;
+}
+
+/* MOBILE CONTROLS */
+.mobile-controls {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    width: 100%;
+    display: none;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.mobile-control-btn {
+    width: 100%;
+    padding: 15px;
+    background: rgba(255,255,255,0.1);
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+    border: none;
+    text-align: left;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: var(--transition);
+}
+
+.mobile-control-btn:hover {
+    background: rgba(255,255,255,0.2);
+    padding-left: 20px;
+}
+
+.mobile-control-btn i {
+    width: 20px;
+    font-size: 1.1rem;
+    color: var(--gold);
+}
+
+.mobile-notification-badge {
+    margin-left: auto;
+    background: #ff4757;
+    color: white;
+    font-size: 11px;
+    padding: 3px 8px;
+    border-radius: 20px;
+    font-weight: 600;
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 992px) {
+    .menu-toggle {
+        display: block;
+        order: 3;
+    }
+
+    .logo-container {
+        order: 1;
+    }
+
+    .nav-buttons {
+        order: 2;
+        margin-right: 10px;
+        display: none; /* Hide desktop buttons on mobile */
+    }
+
+    .nav-links {
+        position: fixed;
+        top: 80px;
+        left: -100%;
+        width: 300px;
+        height: calc(100vh - 80px);
+        background: linear-gradient(135deg, var(--dark-blue), #1a237e);
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 30px 25px;
+        display: flex;
+        transition: left 0.3s ease;
+        box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+        z-index: 999;
+        gap: 0.5rem;
+        overflow-y: auto;
+    }
+
+    .nav-links.active {
+        left: 0;
+    }
+
+    .nav-links li {
+        width: 100%;
+    }
+
+    .nav-links a {
+        display: block;
+        padding: 12px 15px;
+        width: 100%;
+        border-radius: 8px;
+        font-size: 1rem;
+    }
+
+    .nav-links a::after {
+        display: none;
+    }
+
+    .nav-links a:hover {
+        background: rgba(255,255,255,0.1);
+        color: var(--gold);
+        padding-left: 20px;
+    }
+
+    .nav-links a.active {
+        background: rgba(255,255,255,0.15);
+        color: var(--gold);
+        padding-left: 20px;
+    }
+
+    .mobile-controls {
+        display: flex;
+    }
+
+    .notification-dropdown {
+        width: 320px;
+        right: -20px;
+    }
+}
+
+@media (max-width: 768px) {
+    .logo-text {
+        font-size: 1.5rem;
+    }
+
+    .profile-img {
+        width: 35px;
+        height: 35px;
+    }
+
+    .notification-dropdown {
+        position: fixed;
+        top: 90px;
+        left: 5%;
+        right: 5%;
+        width: 90%;
+        max-width: 400px;
+        margin: 0 auto;
+    }
+    
+    .nav-links {
+        width: 280px;
+    }
+}
+
+@media (max-width: 576px) {
+    .luxstay-navbar {
+        padding: 0 4%;
+        height: 70px;
+    }
+
+    .logo-text {
+        font-size: 1.3rem;
+    }
+
+    .logo-icon {
+        font-size: 1.6rem;
+    }
+
+    .nav-links {
+        top: 70px;
+        height: calc(100vh - 70px);
+        width: 100%;
+        max-width: 280px;
+    }
+
+    .notification-dropdown {
+        width: calc(100% - 32px);
+        left: 16px;
+        right: 16px;
+    }
+}
+
+/* Overlay for mobile menu */
+.menu-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 998;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.menu-overlay.active {
+    display: block;
+    opacity: 1;
+}
+
+/* Active link state for desktop */
+.nav-links a.active {
+    color: var(--gold);
+}
+
+.nav-links a.active::after {
+    width: 100%;
+}
+</style>
+
+<nav class="luxstay-navbar">
+    <!-- Logo -->
+    <div class="logo-container">
+        <i class="fas fa-hotel logo-icon"></i>
+        <span class="logo-text">LuxStay</span>
+    </div>
+
+    <!-- Mobile Menu Toggle -->
+    <div class="menu-toggle" id="menuToggle">
+        <i class="fas fa-bars"></i>
+    </div>
+
+    <!-- Navigation Links -->
+    <ul class="nav-links" id="navLinks">
+        <li><a href="{{ url_for('user_dashboard') }}" class="{{ 'active' if request.endpoint == 'user_dashboard' }}">Welcome</a></li>
+        <li><a href="{{ url_for('my_bookings') }}" class="{{ 'active' if request.endpoint == 'my_bookings' }}">My Bookings</a></li>
+        <li><a href="{{ url_for('top_destinations') }}" class="{{ 'active' if request.endpoint == 'top_destinations' }}">Top Destinations</a></li>
+        <li><a href="{{ url_for('reviews') }}" class="{{ 'active' if request.endpoint == 'reviews' }}">Reviews</a></li>
+        
+        <!-- Mobile Controls (inside mobile menu) -->
+        <div class="mobile-controls">
+            <button class="mobile-control-btn" id="themeToggleBtnMobile">
+                <i class="fas fa-moon"></i>
+                <span>Theme</span>
+            </button>
+
+            <button class="mobile-control-btn" id="notificationBellMobile">
+                <i class="fas fa-bell"></i>
+                <span>Notifications</span>
+                {% if unread_count > 0 %}
+                <span class="mobile-notification-badge">{{ unread_count }}</span>
+                {% endif %}
+            </button>
+
+            <button class="mobile-control-btn" id="userProfileMobile">
+                <i class="fas fa-user"></i>
+                <span>Profile</span>
+            </button>
+        </div>
+    </ul>
+
+    <!-- Desktop Right Side Buttons -->
+    <div class="nav-buttons">
+        <!-- Theme Toggle -->
+        <button id="themeToggleBtn" class="theme-toggle-btn">
+            <i class="fas fa-moon"></i>
+        </button>
+
+        <!-- Notifications -->
+        <div class="notification-wrapper">
+            <div class="notification-bell" id="notificationBell">
+                <i class="fas fa-bell"></i>
+                {% if unread_count > 0 %}
+                <span class="notification-badge">{{ unread_count }}</span>
+                {% endif %}
+            </div>
+
+            <div class="notification-dropdown" id="notificationDropdown">
+                <div class="notification-header">
+                    <span>Notifications</span>
+                    <span class="mark-read" onclick="markAllAsRead()">Mark all as read</span>
+                </div>
+                <div class="notification-list">
+                    {% if user_notifications %}
+                        {% for note in user_notifications %}
+                        <div class="notification-item {{ 'unread' if not note.read }}">
+                            <div class="notification-title">{{ note.title }}</div>
+                            <div class="notification-message">{{ note.message }}</div>
+                            <div class="notification-time">{{ note.time }}</div>
+                        </div>
+                        {% endfor %}
+                    {% else %}
+                        <div style="padding: 30px; text-align: center; color: #666;">
+                            <i class="fas fa-bell-slash" style="font-size: 24px; margin-bottom: 10px; display: block;"></i>
+                            No notifications
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- User Profile -->
+        <div class="user-profile" id="userProfile">
+            <img src="https://ui-avatars.com/api/?name={{ user_name }}&background=D4AF37&color=fff&size=128&bold=true" 
+                 class="profile-img"
+                 alt="{{ user_name }}">
+            <i class="fas fa-chevron-down dropdown-arrow"></i>
+
+            <div class="profile-dropdown" id="profileDropdown">
+                <div class="profile-header">
+                    {{ user_name }}
+                </div>
+                <a href="{{ url_for('user_profile') }}" class="dropdown-item">
+                    <i class="fas fa-user"></i> My Profile
+                </a>
+                <a href="{{ url_for('help_and_support') }}" class="dropdown-item">
+                    <i class="fas fa-question-circle"></i> Help
+                </a>
+                <a href="{{ url_for('logout') }}" class="dropdown-item">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- Overlay for mobile menu -->
+<div class="menu-overlay" id="menuOverlay"></div>
+
+<script>
+// Mobile Menu Toggle
+const menuToggle = document.getElementById('menuToggle');
+const navLinks = document.getElementById('navLinks');
+const menuOverlay = document.getElementById('menuOverlay');
+const menuIcon = menuToggle.querySelector('i');
+
+function toggleMobileMenu() {
+    navLinks.classList.toggle('active');
+    menuOverlay.classList.toggle('active');
+    
+    // Toggle menu icon
+    if (navLinks.classList.contains('active')) {
+        menuIcon.classList.remove('fa-bars');
+        menuIcon.classList.add('fa-times');
+        document.body.style.overflow = 'hidden';
+    } else {
+        menuIcon.classList.remove('fa-times');
+        menuIcon.classList.add('fa-bars');
+        document.body.style.overflow = '';
+    }
+}
+
+menuToggle.addEventListener('click', (e) => {
+    e.stopPropagation();
+    toggleMobileMenu();
+});
+
+menuOverlay.addEventListener('click', () => {
+    toggleMobileMenu();
+});
+
+// Close mobile menu when clicking a link (excluding mobile control buttons)
+navLinks.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+        if (window.innerWidth <= 992) {
+            toggleMobileMenu();
+        }
+    });
+});
+
+// Desktop Notifications
+const notificationBell = document.getElementById('notificationBell');
+const notificationDropdown = document.getElementById('notificationDropdown');
+
+notificationBell.addEventListener('click', (e) => {
+    e.stopPropagation();
+    notificationDropdown.classList.toggle('active');
+    
+    // Close profile dropdown if open
+    if (profileDropdown.classList.contains('active')) {
+        profileDropdown.classList.remove('active');
+    }
+});
+
+// Desktop Profile
+const userProfile = document.getElementById('userProfile');
+const profileDropdown = document.getElementById('profileDropdown');
+
+userProfile.addEventListener('click', (e) => {
+    e.stopPropagation();
+    profileDropdown.classList.toggle('active');
+    
+    // Close notification dropdown if open
+    if (notificationDropdown.classList.contains('active')) {
+        notificationDropdown.classList.remove('active');
+    }
+});
+
+// Close dropdowns when clicking outside
+document.addEventListener('click', () => {
+    notificationDropdown.classList.remove('active');
+    profileDropdown.classList.remove('active');
+});
+
+// Prevent closing when clicking inside dropdowns
+notificationDropdown.addEventListener('click', (e) => {
+    e.stopPropagation();
+});
+
+profileDropdown.addEventListener('click', (e) => {
+    e.stopPropagation();
+});
+
+// Theme Toggle (Desktop)
+const themeToggleBtn = document.getElementById('themeToggleBtn');
+const themeIcon = themeToggleBtn.querySelector('i');
+
+// Check for saved theme preference
+if (localStorage.getItem('theme') === 'dark') {
+    document.body.classList.add('dark-theme');
+    themeIcon.classList.remove('fa-moon');
+    themeIcon.classList.add('fa-sun');
+}
+
+function toggleTheme() {
+    document.body.classList.toggle('dark-theme');
+    
+    if (document.body.classList.contains('dark-theme')) {
+        localStorage.setItem('theme', 'dark');
+        themeIcon.classList.remove('fa-moon');
+        themeIcon.classList.add('fa-sun');
+    } else {
+        localStorage.setItem('theme', 'light');
+        themeIcon.classList.remove('fa-sun');
+        themeIcon.classList.add('fa-moon');
+    }
+}
+
+themeToggleBtn.addEventListener('click', toggleTheme);
+
+// Mobile Controls
+const themeToggleBtnMobile = document.getElementById('themeToggleBtnMobile');
+const notificationBellMobile = document.getElementById('notificationBellMobile');
+const userProfileMobile = document.getElementById('userProfileMobile');
+
+// Mobile Theme Toggle
+if (themeToggleBtnMobile) {
+    themeToggleBtnMobile.addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleTheme();
+        
+        // Update mobile theme icon
+        const mobileIcon = themeToggleBtnMobile.querySelector('i');
+        if (document.body.classList.contains('dark-theme')) {
+            mobileIcon.classList.remove('fa-moon');
+            mobileIcon.classList.add('fa-sun');
+        } else {
+            mobileIcon.classList.remove('fa-sun');
+            mobileIcon.classList.add('fa-moon');
+        }
+    });
+}
+
+// Mobile Notifications
+if (notificationBellMobile) {
+    notificationBellMobile.addEventListener('click', (e) => {
+        e.stopPropagation();
+        notificationBell.click();
+        
+        // Close mobile menu when opening notifications
+        if (window.innerWidth <= 992) {
+            toggleMobileMenu();
+        }
+    });
+}
+
+// Mobile Profile
+if (userProfileMobile) {
+    userProfileMobile.addEventListener('click', (e) => {
+        e.stopPropagation();
+        userProfile.click();
+        
+        // Close mobile menu when opening profile
+        if (window.innerWidth <= 992) {
+            toggleMobileMenu();
+        }
+    });
+}
+
+// Mark all notifications as read
+function markAllAsRead() {
+    const unreadItems = document.querySelectorAll('.notification-item.unread');
+    unreadItems.forEach(item => {
+        item.classList.remove('unread');
+    });
+    
+    // Remove badges
+    const badges = document.querySelectorAll('.notification-badge, .mobile-notification-badge');
+    badges.forEach(badge => {
+        badge.remove();
+    });
+}
+
+// Close mobile menu on window resize
+window.addEventListener('resize', () => {
+    if (window.innerWidth > 992) {
+        navLinks.classList.remove('active');
+        menuOverlay.classList.remove('active');
+        menuIcon.classList.remove('fa-times');
+        menuIcon.classList.add('fa-bars');
+        document.body.style.overflow = '';
+    }
+});
+
+// Handle active link state
+document.addEventListener('DOMContentLoaded', () => {
+    const currentPath = window.location.pathname;
+    const desktopLinks = document.querySelectorAll('.nav-links > li > a');
+    
+    desktopLinks.forEach(link => {
+        if (link.getAttribute('href') === currentPath) {
+            link.classList.add('active');
+        }
+    });
+
+    // Initialize theme icon for mobile
+    if (themeToggleBtnMobile) {
+        const mobileIcon = themeToggleBtnMobile.querySelector('i');
+        if (document.body.classList.contains('dark-theme')) {
+            mobileIcon.classList.remove('fa-moon');
+            mobileIcon.classList.add('fa-sun');
+        }
+    }
+});
+</script>
